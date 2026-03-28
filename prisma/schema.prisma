@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model DiagnosisLog {
+  id              String   @id @default(uuid())
+  createdAt       DateTime @default(now())
+  carrier         String
+  dataUsage       String
+  internet        String
+  family          String
+  ageGroup        String
+  paymentMethod   String?
+  paymentAmount   String?
+  suggestedPlan   String?
+}
