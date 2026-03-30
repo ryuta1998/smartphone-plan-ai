@@ -3,12 +3,13 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
 model DiagnosisLog {
-  id              String   @id @default(uuid())
+  id              String   @id @default(cuid())
   createdAt       DateTime @default(now())
   carrier         String
   dataUsage       String
@@ -19,3 +20,4 @@ model DiagnosisLog {
   paymentAmount   String?
   suggestedPlan   String?
 }
+
